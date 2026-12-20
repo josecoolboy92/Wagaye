@@ -1,0 +1,30 @@
+{
+ "name": "Wagaye · ዋጋዬ – construction prices",
+ "short_name": "Wagaye",
+ "description": "Check and share construction material prices in Ethiopia: Merkato and local shops, votes, stars and comments.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0d4a33",
+ "theme_color": "#0d4a33",
+ "categories": [
+  "shopping",
+  "business",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

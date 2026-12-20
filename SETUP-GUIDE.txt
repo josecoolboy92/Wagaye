@@ -1,0 +1,74 @@
+WAGAYE · ዋጋዬ – how to go live (about 20 minutes)
+====================================================
+
+Until you do this, the app runs in DEMO MODE: votes, stars and comments are saved on
+each phone only. After these steps everyone shares one database.
+
+1. CREATE THE DATABASE (new Supabase account)
+   - Go to supabase.com, sign up with the email you want for Wagaye.
+   - New project > name "Wagaye" > choose a strong database password (save it) >
+     region: Frankfurt (eu-central-1) is closest to Ethiopia > Create.
+
+2. RUN THE SETUP SCRIPT
+   - Left menu: SQL Editor > New query.
+   - Open supabase-setup.sql from this folder, copy ALL of it, paste, press Run.
+   - You should see "Success. No rows returned".
+
+3. TURN ON THE 6-DIGIT EMAIL CODE
+   - Authentication > Email Templates > "Magic Link" template.
+   - Replace the message body with:   Your Wagaye code is {{ .Token }}
+   - Authentication > Sign In / Providers > Email: make sure it is enabled and the
+     email code (OTP) length is 6.
+   - IMPORTANT for many users: Supabase's built-in email only sends a few emails per hour.
+     Before you share the app widely, add your own email sender:
+     Authentication > Emails > SMTP Settings (free options: Brevo, Resend, Zoho Mail).
+
+4. YOUR KEYS (already done for the Wagaye project – config.js is filled in)
+   - Project Settings > API (or "Data API"): copy the Project URL and the anon / publishable key.
+   - Open config.js in this folder and paste them between the quotes:
+       supabaseUrl: "https://xxxx.supabase.co",
+       supabaseAnonKey: "eyJ...",
+   - The anon key is meant to be public – the database rules in step 2 protect the data.
+     NEVER put the "service_role" / secret key in the app.
+
+5. (RECOMMENDED) "ARE YOU HUMAN" CHECK THAT BOTS CAN'T SKIP
+   - Without this, the app asks a simple sum (stops casual spam only).
+   - Cloudflare dashboard > Turnstile > Add site > your Netlify domain > copy the Site key
+     into config.js (turnstileSiteKey) and the Secret key into Supabase:
+     Authentication > Attack Protection > Enable CAPTCHA > Turnstile > paste secret > Save.
+
+6. PUT THE APP ONLINE (GitHub Pages)
+   - The app lives in the GitHub repo josecoolboy92/wagaye.
+   - Repo > Settings > Pages > Source: "Deploy from a branch" > Branch: main, folder / (root) > Save.
+   - After about a minute the app is at https://josecoolboy92.github.io/wagaye/
+   - In Supabase: Authentication > URL Configuration > Site URL = https://josecoolboy92.github.io/wagaye/
+
+7. MAKE YOURSELF PLATINUM
+   - Open the app link, go to the Me tab, sign in with YOUR email once.
+   - Supabase > SQL Editor, run (with your email):
+       update public.profiles set role = 'platinum' where email = 'you@example.com';
+   - Reopen the app: you now have Platinum tools on the Me tab.
+
+8. GIVE GOLD STARS
+   - Me tab > Platinum tools > type the user's email > "Give gold star" > Apply.
+     (They must have signed in once.) You can also make someone a normal member again, or block them.
+
+HOW IT WORKS
+- Votes on each posted price:  member 👍 = 1 point · gold star ★ = 3 points · platinum ★ = 10 points.
+  Wrong-price votes show as yellow (member), black (gold star) and red (platinum) triangles.
+- "Best price" = the lowest price whose votes are not negative.
+- Limits per day (Addis Ababa time): members 5, gold star 10 – posts and comments together.
+  Platinum has no limit. Blocked users can't post or vote.
+- Nobody can change a price after posting (they delete and post again) – keeps votes honest.
+- You can't vote on your own price.
+- Gold-star users can turn comments off on their own posts; platinum on any post.
+- 5 reports from different people hide a post until platinum reviews it (Me tab > Platinum tools).
+- Photos: max 1 MB each, resized on the phone before upload.
+
+GOOD TO KNOW
+- Supabase free plan pauses a project after 7 days with no visitors – open the app weekly, or upgrade.
+- Built-in prices live in catalog.json. Change it, then bump the version in sw.js
+  (wagaye-v4 -> wagaye-v5) so installed phones get the update.
+- Android APK: go to pwabuilder.com > paste https://josecoolboy92.github.io/wagaye/ > Start >
+  Package for stores > Android > Generate. Download the zip: install the .apk on phones directly,
+  or upload the .aab to Google Play. KEEP the signing key file from that zip – you need it for every update.
