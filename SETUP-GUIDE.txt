@@ -40,8 +40,8 @@ each phone only. After these steps everyone shares one database.
 6. PUT THE APP ONLINE (GitHub Pages)
    - The app lives in the GitHub repo josecoolboy92/wagaye.
    - Repo > Settings > Pages > Source: "Deploy from a branch" > Branch: main, folder / (root) > Save.
-   - After about a minute the app is at https://josecoolboy92.github.io/wagaye/
-   - In Supabase: Authentication > URL Configuration > Site URL = https://josecoolboy92.github.io/wagaye/
+   - After about a minute the app is at https://josecoolboy92.github.io/Wagaye/
+   - In Supabase: Authentication > URL Configuration > Site URL = https://josecoolboy92.github.io/Wagaye/
 
 7. MAKE YOURSELF PLATINUM
    - Open the app link, go to the Me tab, sign in with YOUR email once.
@@ -69,6 +69,6 @@ GOOD TO KNOW
 - Supabase free plan pauses a project after 7 days with no visitors – open the app weekly, or upgrade.
 - Built-in prices live in catalog.json. Change it, then bump the version in sw.js
   (wagaye-v4 -> wagaye-v5) so installed phones get the update.
-- Android APK: go to pwabuilder.com > paste https://josecoolboy92.github.io/wagaye/ > Start >
+- Android APK: go to pwabuilder.com > paste https://josecoolboy92.github.io/Wagaye/ > Start >
   Package for stores > Android > Generate. Download the zip: install the .apk on phones directly,
   or upload the .aab to Google Play. KEEP the signing key file from that zip – you need it for every update.
