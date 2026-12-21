@@ -399,7 +399,7 @@ $('#af').onsubmit=e=>{e.preventDefault();const name=$('#fn').value.trim(),p=pars
   if(!saveU())return;const was=!!editId;resetForm();cat='mine';set('cat','mine');store='all';set('store','all');chips();tab('vShop');render();scrollTo(0,0);toast(was?'Changes saved':'Item added')};
 addEventListener('claude:export',e=>e.detail.setRows('#list',(cur.length?cur:D.items).map(i=>({Product:i.name,Amharic:i.am,Category:D.cats[i.cat].label,'Price (Birr)':i.price,Description:i.desc,'In my list':L[i.id]||'',Alternatives:i.alt.map(a=>a[0]+' '+a[1]+' '+a[2]).join('; ')}))));
 window.APP={esc,toast,shrink,tab,refresh:()=>{if(!D)return;mergeMine();chips();render();if(!$('#vList').hidden)drawList()},openItem:()=>open&&open!==-1?open.i:null,closeDetail:()=>{if(open!==-1)close()},cats:()=>D?D.cats:{},removeLocal:id=>{U=U.filter(u=>u.id!==id);delete L[id];saveU();saveL()}};
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator){try{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}})}catch(e){}}
 }
 </script>
 <script src="config.js"></script>
