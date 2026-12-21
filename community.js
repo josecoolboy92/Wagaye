@@ -51,7 +51,7 @@
       mode: 'live',
       async session() { const { data } = await sb.auth.getSession(); const u = data.session && data.session.user; return u ? { id: u.id, email: u.email } : null; },
       onAuth(cb) { sb.auth.onAuthStateChange(() => cb()); },
-      async sendCode(email, captchaToken) { ok(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, captchaToken: captchaToken || undefined } })); },
+      async sendCode(email, captchaToken) { ok(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname, captchaToken: captchaToken || undefined } })); },
       async verify(email, code) { ok(await sb.auth.verifyOtp({ email, token: code, type: 'email' })); },
       async signOut() { await sb.auth.signOut(); },
       async load(uid) {
@@ -287,10 +287,10 @@
     if (S.err) h += `<p class="fine" style="color:var(--red)">Could not reach Wagaye: ${esc(S.err)}</p>`;
     if (!S.me) {
       if (!human) { const a = 2 + Math.floor(Math.random() * 7), b = 1 + Math.floor(Math.random() * 8); human = { a, b }; }
-      h += `<form class="af" id="wsi" novalidate><h2>Sign in to Wagaye</h2><p class="fine">Sign in to post prices, vote and comment. We email you a 6-digit code – no password.</p>
+      h += `<form class="af" id="wsi" novalidate><h2>Sign in to Wagaye</h2><p class="fine">Sign in to post prices, vote and comment. We email you a sign-in link – no password.</p>
         <label>Email<input id="wem" type="email" autocomplete="email" required value="${esc(sentTo)}"></label>
         ${CFG.turnstileSiteKey && LIVE ? '<div id="wts"></div>' : `<label>Are you human? What is ${human.a} + ${human.b}?<input id="whu" inputmode="numeric" required></label>`}
-        <div id="wcodebox" ${sentTo ? '' : 'hidden'}><label>6-digit code from your email${demo ? ' (demo: 123456)' : ''}<input id="wcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label></div>
+        <div id="wcodebox" ${sentTo ? '' : 'hidden'}>${demo ? '' : `<div class="wdemo"><b>Check your email (${esc(sentTo)}).</b> Open it on this phone and tap <b>"Confirm email address"</b> or <b>"Log in"</b> – Wagaye opens and you're signed in. Can't find it? Look in Spam/Promotions.</div>`}<label>${demo ? '6-digit code (demo: 123456)' : 'Or, if your email shows a 6-digit code, type it here'}<input id="wcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label></div>
         <div class="acts"><button class="btn pri" type="submit" id="wsib">${sentTo ? 'Sign in' : 'Send code'}</button>${sentTo ? '<button class="btn" type="button" id="wre">Use another email</button>' : ''}</div></form>`;
     } else {
       const q = S.quota, pct = q && q.limit ? Math.min(100, q.used / q.limit * 100) : 0;
@@ -312,8 +312,9 @@
           if (!sentTo || sentTo !== em) {
             if (!(CFG.turnstileSiteKey && LIVE)) { if (+$('#whu').value !== human.a + human.b) { human = null; renderMe(); return A.toast('Wrong answer – try the new question'); } }
             else if (!captcha) return A.toast('Please complete the human check');
-            await B.sendCode(em, captcha); sentTo = em; renderMe(); A.toast('Code sent – check your email'); return;
+            await B.sendCode(em, captcha); sentTo = em; renderMe(); A.toast('Email sent – open it and tap the link'); return;
           }
+          if (!$('#wcode').value.trim()) return A.toast('Open the email and tap the link, or type the code');
           await B.verify(em, $('#wcode').value.trim()); sentTo = ''; human = null; A.toast('Welcome to Wagaye'); await reload();
         } catch (er) { A.toast(er.message); }
       };
