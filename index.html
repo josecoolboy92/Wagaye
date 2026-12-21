@@ -61,6 +61,32 @@ button,input,select{font:inherit;color:inherit}
 .wkey{font-size:13px;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.wkey svg{vertical-align:-2px}
 .wadm{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.wadm h3{margin:0;display:flex;gap:6px;align-items:center}
 </style>
+<style>
+/* ---- app feel ---- */
+html,body{overscroll-behavior-y:none;overflow-anchor:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+input,textarea,select,.dt p,.wn,.wcm div,.ab p{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+*{scrollbar-width:none}::-webkit-scrollbar{display:none}
+.card,.btn,.tabs button,.chips button,.wvb,.li,.qty button{transition:transform .12s ease,background-color .15s}
+.card:active{transform:scale(.97)}.btn:active,.chips button:active,.wvb:active,.qty button:active{transform:scale(.94)}
+.tabs button span.ic{display:grid;place-items:center;width:56px;height:30px;border-radius:999px;transition:background-color .2s}
+.tabs button[aria-current=true] span.ic{background:light-dark(#dcebe3,#1f3329)}
+.tabs button[aria-current=true] svg{stroke-width:2.4}
+.tabs{box-shadow:0 -1px 0 var(--line),0 -6px 20px #0000000f;border-top:0}
+.top{transition:padding .2s;box-shadow:0 2px 12px #00000026}
+.top .brand h1{font-size:21px}
+.collapse{max-height:160px;overflow:hidden;transition:max-height .22s ease,opacity .2s,margin .22s}
+.collapse>div{display:grid;gap:10px}
+.top.mini .collapse{max-height:0;opacity:0;margin-top:-10px}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ov.on{animation:fadeIn .18s ease}.ov.on .dlg{animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:700px){.dlg::before{content:"";position:sticky;top:0;display:block;width:40px;height:5px;border-radius:9px;background:#fff9;margin:8px auto -13px;z-index:3;grid-column:1/-1}}
+main>section:not([hidden]){animation:fadeIn .2s ease}
+.toast{border-radius:999px;box-shadow:0 6px 20px #0004}
+@media (prefers-reduced-motion:reduce){.card:active,.btn:active{transform:none}}
+</style>
 </head>
 <body>
 <style>
@@ -88,8 +114,10 @@ button,input,select{font:inherit;color:inherit}
     <input id="q" type="search" placeholder="Search: disc, ቁልፍ, hinge, SALI…" aria-label="Search products" autocomplete="off">
     <select id="sort" aria-label="Sort"><option value="store">By store</option><option value="cat">By category</option><option value="new">Newest added first</option><option value="old">Oldest added first</option><option value="lo">Cheapest first</option><option value="hi">Dearest first</option><option value="az">A–Z</option></select>
   </div>
+  <div class="collapse" id="filt"><div>
   <div class="chips stores" id="stores" role="toolbar" aria-label="Stores"></div>
   <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+  </div></div>
 </div></div>
 
 <style>
@@ -205,10 +233,10 @@ form.af{display:grid;gap:14px;max-width:640px}
 .tabs em{position:absolute;top:6px;left:calc(50% + 6px);background:var(--red);color:#fff;font-style:normal;font-size:11px;border-radius:999px;padding:0 6px;min-width:18px}
 </style>
 <nav class="tabs" aria-label="App sections">
-  <button data-v="vShop" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5M3 9h18v11H3zM9 20v-6h6v6"/></svg>Products</button>
-  <button data-v="vAdd" aria-current="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>Add item</button>
-  <button data-v="vList" aria-current="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>My list<em id="lc" hidden>0</em></button>
-  <button data-v="vAbout" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</button>
+  <button data-v="vShop" aria-current="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5M3 9h18v11H3zM9 20v-6h6v6"/></svg></span>Products</button>
+  <button data-v="vAdd" aria-current="false"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg></span>Add item</button>
+  <button data-v="vList" aria-current="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></span>My list<em id="lc" hidden>0</em></button>
+  <button data-v="vAbout" aria-current="false"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Me</button>
 </nav>
 
 <style>
@@ -245,7 +273,7 @@ const C2S={bulk:'truck',blocks:'truck',gypsum:'other',tiles:'ceramic',chem:'cera
 const BATCH={'2026-12-20T06:54':'Merkato shop list – with photos','2026-12-20T08:09':'Building materials – researched prices','2026-12-20T08:15':'MDF & wood store items'};
 const nowKey=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
 const fmtKey=k=>{const d=new Date(k);return isNaN(d)?k:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+k.slice(11,16)};
-let store='all',D,byId={},cat='all',cur=[],open=-1,L={},U=[],editId=null,photo='';
+let skipPop=false,store='all',D,byId={},cat='all',cur=[],open=-1,L={},U=[],editId=null,photo='';
 const src=(i,k=0)=>i.img&&k==0?i.img:(i.imgs&&i.imgs.length?`p/${esc(i.imgs[i.img?k-1:k])}.jpg`:`ph/${esc(i.cat)}.jpg`);
 const pics=i=>(i.img?1:0)+((i.imgs||[]).length)||1;
 let E={};try{E=JSON.parse(get0('edits')||'{}')||{}}catch(e){E={}}
@@ -298,7 +326,7 @@ function render(){
   else $('#list').innerHTML=`<div class="grid">${cur.map(card).join('')}</div>`;
 }
 $('#list').onclick=e=>{const b=e.target.closest('.card');if(b)show(cur[+b.dataset.k])};
-function show(i,seq){
+function show(i,seq){if(open===-1)try{history.pushState({wg:'sheet'},'')}catch(e){}
   const c=D.cats[i.cat]||D.cats.unknown;seq=seq||cur;open={i,seq};const k=seq.indexOf(i),q=L[i.id]||0;
   $('#dlg').innerHTML=`<div class="gal">${Array.from({length:pics(i)},(_,j)=>`<img src="${src(i,j)}" alt="${esc(i.name)}">`).join('')}</div>
   <div class="dt"><button class="x" id="cx" aria-label="Close">×</button>
@@ -325,12 +353,14 @@ function show(i,seq){
   $('#dlg .add .qty')?.addEventListener('click',e=>{const d=+e.target.dataset.d;if(!d)return;L[i.id]=(L[i.id]||0)+d;if(L[i.id]<=0)delete L[i.id];saveL();show(i,seq);render()});
   if($('#pv')){$('#pv').onclick=()=>show(seq[(k-1+seq.length)%seq.length],seq);$('#nx').onclick=()=>show(seq[(k+1)%seq.length],seq)}
 }
-function close(){$('#ov').classList.remove('on');open=-1;if(!$('#vList').hidden)drawList()}
+function close(fromBack){$('#ov').classList.remove('on');open=-1;if(!$('#vList').hidden)drawList();if(fromBack!==true&&history.state&&history.state.wg=='sheet'){skipPop=true;history.back()}}
 $('#ov').onclick=e=>{if(e.target.id=='ov')close()};
 addEventListener('keydown',e=>{if(open==-1)return;const{i,seq}=open,k=seq.indexOf(i);if(e.key=='Escape')close();if(k<0)return;if(e.key=='ArrowRight')show(seq[(k+1)%seq.length],seq);if(e.key=='ArrowLeft')show(seq[(k-1+seq.length)%seq.length],seq)});
 function badge(){const n=Object.values(L).reduce((a,b)=>a+b,0),e=$('#lc');e.hidden=!n;e.textContent=n}
 function tab(v){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=v);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==v));$('#srow').hidden=$('#chips').hidden=$('#stores').hidden=v!='vShop';if(v=='vList')drawList();if(v=='vAdd'&&!editId)resetForm()}
-$('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab(b.dataset.v);scrollTo(0,0)}};
+$('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const cur=document.querySelector('.tabs button[aria-current=true]').dataset.v;tab(b.dataset.v);scrollTo(0,0);try{if(b.dataset.v!='vShop'&&cur=='vShop')history.pushState({wg:'tab'},'');else if(b.dataset.v=='vShop'&&history.state&&history.state.wg=='tab')history.back()}catch(er){}};
+addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if(open!==-1){close(true);return}if(!$('#vShop').hidden)return;tab('vShop');scrollTo(0,0)});
+{let ly=0,tk=0,lock=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,t=document.querySelector('.top'),now=Date.now();if(now<lock){ly=y;return}const was=t.classList.contains('mini');let m=was;if(!$('#vShop').hidden&&y>140&&y>ly+6)m=true;else if(y<ly-6||y<60)m=false;if(m!==was){t.classList.toggle('mini',m);lock=now+350}ly=y})},{passive:true})}
 function rows(){return Object.entries(L).map(([id,q])=>({i:byId[id],q})).filter(r=>r.i)}
 function drawList(){
   if(!D)return;const r=rows();let t=0;r.forEach(x=>t+=x.i.pmin*x.q);
