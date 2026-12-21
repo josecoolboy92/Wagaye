@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>/* Phone set to "Desktop site": scale back to phone size */
-(function(){function f(){var d=document.documentElement,sw=Math.min(screen.width,screen.height),touch=matchMedia('(pointer:coarse)').matches;d.style.zoom='';var w=innerWidth;if(touch&&sw<820&&w>sw*1.25)d.style.zoom=(w/sw).toFixed(3)}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)})})();</script>
+<script>/* View mode: phone (big cards) or wide (desktop-like, more on screen) */
+window.WGview=(function(){var K='wg_view';function get(){try{return localStorage.getItem(K)==='wide'?'wide':'phone'}catch(e){return 'phone'}}
+function f(){var d=document.documentElement;d.style.zoom='';var m=get(),w=innerWidth,sw=Math.min(screen.width,screen.height),touch=matchMedia('(pointer:coarse)').matches;
+ if(m==='phone'){if(touch&&sw<820&&w>sw*1.25)d.style.zoom=(w/sw).toFixed(3)}
+ else if(w<900){d.style.zoom=(w/980).toFixed(3)}
+ d.dataset.view=m;var b=document.getElementById('vbtn');if(b){var z=parseFloat(d.style.zoom)||1;b.style.zoom=z<1?(1/z).toFixed(3):'';b.innerHTML=m==='wide'?'🖥️ Wide':'📱 Phone';b.setAttribute('aria-label','View: '+(m==='wide'?'wide':'phone')+'. Tap to switch')}}
+function set(m){try{localStorage.setItem(K,m)}catch(e){}f();scrollTo(0,0)}
+f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)});addEventListener('DOMContentLoaded',f);
+return{get:get,set:set,toggle:function(){set(get()==='wide'?'phone':'wide');if(window.APP&&APP.toast)APP.toast(get()==='wide'?'Wide view: more products on screen':'Phone view: big cards')}}})();</script>
 <title>Wagaye · ዋጋዬ – construction prices</title>
 <meta name="claude:search" content="An installable phone app listing building materials, construction tools and hardware with Merkato shop prices in Ethiopian Birr. Search in English or Amharic, filter by category, open a product for its uses, types, Jiji alternatives and DIY substitutes, and build a shopping list with quantities and a Birr total. Deep green and yellow hardware-store look with a bottom tab bar, like a price list app.">
 <meta name="theme-color" content="#0d4a33">
@@ -98,6 +105,7 @@ main>section:not([hidden]){animation:fadeIn .2s ease}
 .brand h1{margin:0;font-size:22px;font-weight:900;line-height:1.1}
 .brand h1 span{color:var(--yel)}
 .brand small{color:#bcd3c6;font-size:13px}
+.bright{display:flex;align-items:center;gap:8px}.vbtn{border:1px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:999px;padding:5px 11px;font:700 13px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}.vbtn:active{background:#ffffff33}
 .row{display:flex;gap:8px}
 #q{flex:1;font-size:16px;padding:11px 14px;border:0;border-radius:10px;background:#fff;color:#14201a;min-height:46px}
 #sort{padding:10px;border:0;border-radius:10px;background:#0a3a28;color:#fff;min-height:46px;max-width:160px}
@@ -111,7 +119,7 @@ main>section:not([hidden]){animation:fadeIn .2s ease}
 .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-top:3px}
 </style>
 <div class="top"><div class="ti">
-  <div class="brand"><h1>Wagaye <span>ዋጋዬ</span></h1><small id="sub">construction · Birr</small></div>
+  <div class="brand"><h1>Wagaye <span>ዋጋዬ</span></h1><div class="bright"><small id="sub">construction · Birr</small><button id="vbtn" class="vbtn" type="button" onclick="WGview.toggle()">📱 Phone</button></div></div>
   <div class="row" id="srow">
     <input id="q" type="search" placeholder="Search: disc, ቁልፍ, hinge, SALI…" aria-label="Search products" autocomplete="off">
     <select id="sort" aria-label="Sort"><option value="store">By store</option><option value="cat">By category</option><option value="new">Newest added first</option><option value="old">Oldest added first</option><option value="lo">Cheapest first</option><option value="hi">Dearest first</option><option value="az">A–Z</option></select>
