@@ -291,7 +291,7 @@
         <label>Email<input id="wem" type="email" autocomplete="email" required value="${esc(sentTo)}"></label>
         ${CFG.turnstileSiteKey && LIVE ? '<div id="wts"></div>' : `<label>Are you human? What is ${human.a} + ${human.b}?<input id="whu" inputmode="numeric" required></label>`}
         <div id="wcodebox" ${sentTo ? '' : 'hidden'}>${demo ? '' : `<div class="wdemo"><b>Check your email (${esc(sentTo)}).</b> Open it on this phone and tap <b>"Confirm email address"</b> or <b>"Log in"</b> – Wagaye opens and you're signed in. Can't find it? Look in Spam/Promotions.</div>`}<label>${demo ? '6-digit code (demo: 123456)' : 'Or, if your email shows a 6-digit code, type it here'}<input id="wcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label></div>
-        <div class="acts"><button class="btn pri" type="submit" id="wsib">${sentTo ? 'Sign in' : 'Send code'}</button>${sentTo ? '<button class="btn" type="button" id="wre">Use another email</button>' : ''}</div></form>`;
+        <div class="acts"><button class="btn pri" type="submit" id="wsib">${sentTo ? 'Sign in' : 'Send sign-in link'}</button>${sentTo ? '<button class="btn" type="button" id="wre">Use another email</button>' : ''}</div></form>`;
     } else {
       const q = S.quota, pct = q && q.limit ? Math.min(100, q.used / q.limit * 100) : 0;
       h += `<div class="wme"><div class="wmeh"><div><div class="fine">Signed in as</div><h2>${esc(u ? u.display_name : S.me.email)} ${roleBadge(r)}</h2><div class="fine">${esc(S.me.email)} · ${ROLE_NAME[r] || r}</div></div><button class="btn" id="wso">Sign out</button></div>
